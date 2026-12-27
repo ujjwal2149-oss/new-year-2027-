@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 | Ujjwal Kant</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:linear-gradient(135deg,#160027,#450052,#071c40);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+.screen{
+ display:none;
+ min-height:100vh;
+ padding:25px 15px;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+.screen.active{display:flex}
+h1{font-size:clamp(30px,8vw,45px)}
+h2{font-size:clamp(23px,6vw,31px)}
+p{line-height:1.7}
+button{
+ border:0;
+ border-radius:30px;
+ padding:14px 25px;
+ margin:12px;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ background:linear-gradient(90deg,#ff1744,#ff9100);
+ box-shadow:0 5px 18px #0006;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+input{
+ width:min(90%,330px);
+ padding:15px;
+ border:2px solid #ff80ab;
+ border-radius:15px;
+ text-align:center;
+ font-size:18px;
+}
+.hidden{display:none!important}
+.small{font-size:14px;color:#eadcff}
+
+/* HEART */
+.heart-stage{
+ position:relative;
+ width:260px;
+ height:230px;
+ margin:25px auto;
+ filter:drop-shadow(0 0 18px #ff1744);
+}
+.heart-half{
+ position:absolute;
+ top:0;
+ width:130px;
+ height:230px;
+ overflow:hidden;
+}
+.heart-half.left{left:0}
+.heart-half.right{left:130px}
+.heart-half svg{
+ position:absolute;
+ top:0;
+ width:260px;
+ height:230px;
+}
+.heart-half.left svg{left:0}
+.heart-half.right svg{left:-130px}
+.heart-shape{
+ fill:#ff1744;
+ stroke:#ff9bb5;
+ stroke-width:3;
+}
+.crack{
+ position:absolute;
+ inset:0;
+ width:260px;
+ height:230px;
+ pointer-events:none;
+}
+.crack polyline{
+ fill:none;
+ stroke:white;
+ stroke-width:5;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ stroke-dasharray:300;
+ stroke-dashoffset:300;
+}
+.heart-beat{animation:heartbeat 1.1s infinite}
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 15%{transform:scale(1.09)}
+ 30%{transform:scale(1)}
+ 45%{transform:scale(1.13)}
+ 60%{transform:scale(1)}
+}
+.heart-stage.break{animation:heartShake .35s 2}
+.heart-stage.break .crack polyline{
+ animation:drawCrack .5s forwards;
+}
+.heart-stage.break .left{
+ animation:breakLeft 1.6s .5s forwards;
+}
+.heart-stage.break .right{
+ animation:breakRight 1.6s .5s forwards;
+}
+@keyframes drawCrack{to{stroke-dashoffset:0}}
+@keyframes heartShake{
+ 0%,100%{translate:0}
+ 25%{translate:-6px 2px}
+ 50%{translate:6px -2px}
+ 75%{translate:-4px 1px}
+}
+@keyframes breakLeft{
+ 0%{transform:translate(0,0) rotate(0);opacity:1}
+ 100%{transform:translate(-170px,45px) rotate(-40deg);opacity:0}
+}
+@keyframes breakRight{
+ 0%{transform:translate(0,0) rotate(0);opacity:1}
+ 100%{transform:translate(170px,-40px) rotate(40deg);opacity:0}
+}
+
+/* YEAR */
+.year{
+ font-size:clamp(65px,17vw,100px);
+ font-weight:900;
+ letter-spacing:5px;
+ margin:15px;
+ text-shadow:0 0 20px #ff4081;
+}
+#digit6{color:#ffd54f}
+#digit7{color:#69f0ae}
+.balloon{
+ position:fixed;
+ z-index:20;
+ font-size:65px;
+ display:none;
+}
+.balloon b{
+ position:absolute;
+ top:19px;
+ left:50%;
+ transform:translateX(-50%);
+ font-size:27px;
+ color:white;
+}
+.fly-away{animation:flyAway 2.2s forwards}
+.arrive{animation:arrive 2s forwards}
+@keyframes flyAway{
+ to{transform:translate(100px,-110vh) rotate(18deg);opacity:0}
+}
+@keyframes arrive{
+ 0%{transform:translate(150px,-110vh);opacity:0}
+ 70%{transform:translate(0,0);opacity:1}
+ 85%{transform:translate(-5px,-12px)}
+ 100%{transform:translate(0,0);opacity:1}
+}
+
+/* OTHER SCREENS */
+.choice{
+ width:min(90%,330px);
+ padding:22px;
+ margin:10px;
+ border:1px solid #ffffff55;
+ border-radius:20px;
+ background:#ffffff15;
+ font-size:23px;
+ cursor:pointer;
+}
+.gift{
+ font-size:100px;
+ cursor:pointer;
+ animation:bounce 1.5s infinite;
+}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+.wish-card{
+ width:min(92%,430px);
+ min-height:170px;
+ padding:25px 18px;
+ border-radius:22px;
+ background:linear-gradient(145deg,#fff1f8,#ffe0b2);
+ color:#4a1248;
+ font-size:22px;
+ font-weight:bold;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ line-height:1.6;
+}
+footer{margin-top:25px;font-size:14px;color:#ffe0f0}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section class="screen active" id="intro">
+ <h2>A New Beginning...</h2>
+
+ <div class="heart-stage heart-beat" id="heartStage">
+  <div class="heart-half left">
+   <svg viewBox="0 0 260 230">
+    <path class="heart-shape" d="M130 215 C112 194 25 135 25 75 C25 25 90 5 130 65 C170 5 235 25 235 75 C235 135 148 194 130 215 Z"/>
+   </svg>
+  </div>
+  <div class="heart-half right">
+   <svg viewBox="0 0 260 230">
+    <path class="heart-shape" d="M130 215 C112 194 25 135 25 75 C25 25 90 5 130 65 C170 5 235 25 235 75 C235 135 148 194 130 215 Z"/>
+   </svg>
+  </div>
+  <svg class="crack" viewBox="0 0 260 230">
+   <polyline points="130,62 112,85 140,105 115,127 143,148 120,173 130,215"/>
+  </svg>
+ </div>
+
+ <p>कुछ यादें अधूरी रहीं, कुछ सपने टूट गए,<br>
+ लेकिन नई उम्मीदों के रास्ते अभी खुले हैं।</p>
+
+ <button id="beginBtn" onclick="beginJourney()">Begin New Journey ✨</button>
+</section>
+
+<!-- YEAR -->
+<section class="screen" id="yearScreen">
+ <h2>Goodbye 2026... Welcome 2027!</h2>
+ <div class="year" id="yearText">202<span id="digit6">6</span></div>
+ <p id="yearMessage">हर नया साल एक नई उम्मीद लेकर आता है।</p>
+ <div class="balloon" id="balloon6">🎈<b>6</b></div>
+ <div class="balloon" id="balloon7">🎈<b>7</b></div>
+</section>
+
+<!-- CHOICE -->
+<section class="screen" id="choiceScreen">
+ <h1>Happy New Year 2027 🎉</h1>
+ <p>किसके लिए New Year Wishes चाहिए?</p>
+ <div class="choice" onclick="chooseType('teacher')">👩‍🏫 Teacher</div>
+ <div class="choice" onclick="chooseType('student')">🎓 Student</div>
+</section>
+
+<!-- NAME -->
+<section class="screen" id="nameScreen">
+ <h1>Enter Your Name</h1>
+ <p>अपना नाम लिखिए:</p>
+ <input id="nameInput" placeholder="Your Name" maxlength="35">
+ <button onclick="showWelcome()">Enter ➜</button>
+ <p id="nameError"></p>
+</section>
+
+<!-- WELCOME -->
+<section class="screen" id="welcomeScreen">
+ <h1>Welcome to 2027 🎊</h1>
+ <h2 id="welcomeName"></h2>
+ <p id="welcomeText"></p>
+ <p id="voiceStatus"></p>
+ <button onclick="startWishes()">Next ➜</button>
+</section>
+
+<!-- WISHES -->
+<section class="screen" id="wishScreen">
+ <h2>Your Special Wishes 🎁</h2>
+ <p id="wishCounter">Wish 1 of 7</p>
+ <div class="gift" id="giftBox" onclick="openGift()">🎁</div>
+ <p id="giftHint">Gift box पर tap करके खोलिए</p>
+ <div class="wish-card hidden" id="wishCard" onclick="speakCurrentWish()"></div>
+ <p class="small">Wish सुनने के लिए card पर tap करें।</p>
+ <p id="wishVoiceStatus"></p>
+ <button class="hidden" id="nextWishBtn" onclick="nextWish()">Next Wish ➜</button>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="finalScreen">
+ <h1>🎉 Happy New Year 2027 🎉</h1>
+ <h2 id="finalName"></h2>
+ <p>May your year be filled with happiness, success and beautiful memories.</p>
+ <button onclick="shareWhatsApp()">Share on WhatsApp 💚</button>
+ <footer>Made with ❤️ by Ujjwal Kant</footer>
+</section>
+
+<script>
+let selectedType="";
+let userName="";
+let wishIndex=0;
+let giftOpened=false;
+let currentWishes=[];
+
+const teacherWishes=[
+"Dear Teacher, may 2027 bring you happiness, good health and endless success. Happy New Year!",
+"आपका मार्गदर्शन हमारी सबसे बड़ी ताकत है। May your year be full of respect and joy!",
+"May your knowledge continue to inspire many students. Wishing you a wonderful 2027!",
+"आपके जीवन में सुख, शांति और समृद्धि बनी रहे। Happy New Year, Sir/Ma'am!",
+"May every day of 2027 bring new achievements and beautiful moments!",
+"Thank you for teaching us and guiding us. Have a fantastic New Year!",
+"आपके सभी सपने पूरे हों और आपका हर दिन खुशियों से भरा रहे। Happy New Year 2027!"
+];
+
+const studentWishes=[
+"May 2027 bring you new opportunities, confidence and success. Happy New Year!",
+"इस साल खूब मेहनत करो, नए सपने देखो और उन्हें पूरा करो। You can do it!",
+"May your hard work turn into achievement and your dreams into reality!",
+"नई शुरुआत, नई उम्मीद और नई सफलता। Wishing you an amazing 2027!",
+"May you learn something new every day and keep moving forward!",
+"आपकी मेहनत रंग लाए और हर परीक्षा में सफलता मिले। Best wishes!",
+"Keep smiling, keep learning and keep shining. Happy New Year 2027!"
+];
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+/* VOICE */
+let availableVoices=[];
+function loadVoices(){
+ if("speechSynthesis" in window){
+  availableVoices=window.speechSynthesis.getVoices();
+ }
+}
+if("speechSynthesis" in window){
+ loadVoices();
+ window.speechSynthesis.onvoiceschanged=loadVoices;
+}
+
+function speakText(text,statusId){
+ const status=document.getElementById(statusId);
+ if(!("speechSynthesis" in window)){
+  status.textContent="इस browser में voice support नहीं है।";
+  return;
+ }
+
+ const synth=window.speechSynthesis;
+ synth.cancel();
+ synth.resume();
+ loadVoices();
+
+ const utterance=new SpeechSynthesisUtterance(text);
+ const hindi=/[\u0900-\u097F]/.test(text);
+ const lang=hindi?"hi":"en";
+ const matching=availableVoices.filter(v=>(v.lang||"").toLowerCase().startsWith(lang));
+ const female=matching.find(v=>/female|woman|heera|kalpana|priya|lekha|samantha|zira/i.test(v.name));
+
+ if(female) utterance.voice=female;
+ else if(matching.length) utterance.voice=matching[0];
+
+ utterance.lang=hindi?"hi-IN":"en-IN";
+ utterance.rate=.92;
+ utterance.pitch=1.12;
+ utterance.volume=1;
+
+ utterance.onstart=()=>status.textContent="🔊 बोल रहा है...";
+ utterance.onend=()=>status.textContent="Voice finished.";
+ utterance.onerror=()=>status.textContent="Voice नहीं चली। Chrome और फोन की आवाज़ जाँचें।";
+
+ synth.speak(utterance);
+ setTimeout(()=>{if(synth.paused)synth.resume()},250);
+}
+
+/* HEART */
+function beginJourney(){
+ const heart=document.getElementById("heartStage");
+ document.getElementById("beginBtn").disabled=true;
+ heart.classList.remove("heart-beat");
+ heart.classList.add("break");
+
+ setTimeout(()=>{
+  showScreen("yearScreen");
+  runYearAnimation();
+ },2600);
+}
+
+/* 2026 TO 2027 */
+function runYearAnimation(){
+ const digit6=document.getElementById("digit6");
+ const b6=document.getElementById("balloon6");
+ const b7=document.getElementById("balloon7");
+ const rect=digit6.getBoundingClientRect();
+
+ b6.style.left=(rect.left-18)+"px";
+ b6.style.top=(rect.top-50)+"px";
+ b6.style.display="block";
+
+ setTimeout(()=>{
+  b6.classList.add("fly-away");
+  digit6.style.transition="opacity .4s";
+  digit6.style.opacity="0";
+ },350);
+
+ setTimeout(()=>{
+  b6.style.display="none";
+  b7.style.display="block";
+  b7.classList.add("arrive");
+ },2300);
+
+ setTimeout(()=>{
+  document.getElementById("yearText").innerHTML='202<span id="digit7">7</span>';
+  document.getElementById("yearMessage").textContent="Hello 2027! A new year, a new beginning!";
+  b7.style.display="none";
+ },4100);
+
+ setTimeout(()=>showScreen("choiceScreen"),5600);
+}
+
+/* TEACHER / STUDENT */
+function chooseType(type){
+ selectedType=type;
+ currentWishes=type==="teacher"?teacherWishes:studentWishes;
+ document.getElementById("nameInput").value="";
+ document.getElementById("nameError").textContent="";
+ showScreen("nameScreen");
+ setTimeout(()=>document.getElementById("nameInput").focus(),200);
+}
+
+document.getElementById("nameInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")showWelcome();
+});
+
+function showWelcome(){
+ userName=document.getElementById("nameInput").value.trim();
+ if(!userName){
+  document.getElementById("nameError").textContent="कृपया अपना नाम लिखें।";
+  return;
+ }
+
+ document.getElementById("welcomeName").textContent="Dear "+userName+" ❤️";
+ document.getElementById("welcomeText").textContent="आपका नया साल खुशियों से भरा हो। Happy New Year 2027!";
+ showScreen("welcomeScreen");
+
+ speakText("Welcome to 2027, "+userName+"! Happy New Year. May this year bring you happiness, success and good health.","voiceStatus");
+}
+
+/* WISHES */
+function startWishes(){
+ wishIndex=0;
+ prepareWish();
+ showScreen("wishScreen");
+}
+
+function prepareWish(){
+ giftOpened=false;
+ document.getElementById("wishCounter").textContent="Wish "+(wishIndex+1)+" of 7";
+ document.getElementById("giftBox").textContent="🎁";
+ document.getElementById("giftBox").classList.remove("hidden");
+ document.getElementById("giftHint").textContent="Gift box पर tap करके खोलिए";
+ document.getElementById("wishCard").classList.add("hidden");
+ document.getElementById("nextWishBtn").classList.add("hidden");
+ document.getElementById("wishVoiceStatus").textContent="";
+}
+
+function openGift(){
+ if(giftOpened)return;
+ giftOpened=true;
+ document.getElementById("giftBox").textContent="🎊";
+ document.getElementById("giftHint").textContent="Your special wish is here!";
+ const card=document.getElementById("wishCard");
+ card.textContent=currentWishes[wishIndex];
+ card.classList.remove("hidden");
+ document.getElementById("nextWishBtn").classList.remove("hidden");
+}
+
+function speakCurrentWish(){
+ if(giftOpened){
+  speakText(currentWishes[wishIndex],"wishVoiceStatus");
+ }
+}
+
+function nextWish(){
+ if(wishIndex<6){
+  wishIndex++;
+  prepareWish();
+ }else{
+  document.getElementById("finalName").textContent="Dear "+userName;
+  showScreen("finalScreen");
+ }
+}
+
+/* WHATSAPP */
+function shareWhatsApp(){
+ const message="🎉 Happy New Year 2027! 🎉\n\nBest wishes from "+userName+"!\n\nMade with ❤️ by Ujjwal Kant";
+ window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+}
+</script>
+</body>
+</html>
