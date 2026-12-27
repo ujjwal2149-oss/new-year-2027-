@@ -1,0 +1,227 @@
+
+  if(!voiceOn && "speechSynthesis" in window){
+    speechSynthesis.cancel();
+  }
+}
+
+/* START */
+function start(type){
+  selected=type;
+  currentWishes=type==="teacher"?teacherWishes:studentWishes;
+  index=0;
+
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("celebration").classList.remove("hidden");
+
+  startFireworks();
+  startMusic();
+  yearAnimation();
+
+  setTimeout(()=>{
+    speak(type==="teacher"
+      ?"नमस्कार आदरणीय शिक्षकों! आप सभी को नववर्ष 2027 की हार्दिक शुभकामनाएँ।"
+      :"नमस्कार दोस्तों! आप सभी को Happy New Year 2027!");
+    showWish();
+  },10500);
+}
+
+/* 2026 TO 2027 */
+function yearAnimation(){
+  const six=document.getElementById("six");
+  const seven=document.getElementById("seven");
+  const balloon=document.getElementById("balloon");
+
+  six.classList.remove("remove");
+  seven.classList.remove("show");
+  balloon.classList.remove("go");
+
+  seven.style.opacity="0";
+  document.getElementById("yearCaption").textContent="Goodbye 2026!";
+
+  setTimeout(()=>balloon.classList.add("go"),1000);
+  setTimeout(()=>six.classList.add("remove"),2300);
+  setTimeout(()=>{
+    seven.classList.add("show");
+    document.getElementById("yearCaption").textContent="WELCOME 2027!";
+    burst();
+  },4700);
+
+  setTimeout(rocketShow,6000);
+}
+
+/* ROCKET WORDS */
+function rocketShow(){
+  const words=["word1","word2","word3"];
+  let i=0;
+
+  function next(){
+    if(i>=words.length)return;
+
+    const rocket=document.getElementById("rocket");
+    rocket.classList.remove("fly");
+    rocket.style.opacity="1";
+    void rocket.offsetWidth;
+    rocket.classList.add("fly");
+
+    setTimeout(()=>{
+      document.getElementById(words[i]).classList.add("show");
+      burst();
+      i++;
+      next();
+    },900);
+  }
+  next();
+}
+
+/* SHOW WISH */
+function showWish(){
+  if(index>=currentWishes.length){
+    document.getElementById("progress").textContent=
+      "All wishes completed! 🎉";
+    return;
+  }
+
+  const w=currentWishes[index];
+  const box=document.getElementById("wishBox");
+
+  box.classList.remove("show");
+  void box.offsetWidth;
+  box.classList.add("show");
+
+  box.querySelector(".wishEmoji").textContent=w.emoji;
+  box.querySelector(".wishHindi").textContent=w.hi;
+  box.querySelector(".wishEnglish").textContent=w.en;
+
+  document.getElementById("progress").textContent=
+    "Wish "+(index+1)+" of "+currentWishes.length;
+
+  speak(w.voice);
+}
+
+function nextWish(){
+  if(index<currentWishes.length){
+    index++;
+    if(index<currentWishes.length){
+      showWish();
+    }else{
+      document.getElementById("progress").textContent=
+        "All wishes completed! ❤️";
+      document.getElementById("speech").textContent=
+        "धन्यवाद! Thank you and Happy New Year 2027!";
+      speak("धन्यवाद! Thank you and Happy New Year 2027!");
+      burst();
+    }
+  }
+}
+
+/* FIREWORKS */
+function burst(){
+  const box=document.getElementById("confetti");
+  const colors=["#ffdf65","#ff70b7","#65eaff","#a77aff","#ffffff"];
+
+  for(let i=0;i<45;i++){
+    const p=document.createElement("span");
+    p.style.position="absolute";
+    p.style.left=(10+Math.random()*80)+"%";
+    p.style.top=(10+Math.random()*50)+"%";
+    p.style.width="6px";
+    p.style.height="6px";
+    p.style.borderRadius="50%";
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.boxShadow="0 0 10px currentColor";
+    box.appendChild(p);
+
+    const x=(Math.random()-.5)*250;
+    const y=(Math.random()-.5)*250;
+
+    p.animate([
+      {transform:"translate(0,0) scale(1)",opacity:1},
+      {transform:`translate(${x}px,${y}px) scale(.1)`,opacity:0}
+    ],{duration:1400,easing:"ease-out"});
+
+    setTimeout(()=>p.remove(),1500);
+  }
+}
+
+function startFireworks(){
+  burst();
+  window.fireworkTimer=setInterval(burst,2800);
+}
+
+/* BACKGROUND MUSIC */
+function startMusic(){
+  try{
+    if(!audioContext){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      audioContext=new AC();
+    }
+    if(audioContext.state==="suspended")audioContext.resume();
+
+    if(musicTimer)clearInterval(musicTimer);
+
+    const notes=[523.25,659.25,783.99,659.25,587.33,698.46];
+
+    function playNote(){
+      if(!audioContext)return;
+      const osc=audioContext.createOscillator();
+      const gain=audioContext.createGain();
+
+      osc.type="sine";
+      osc.frequency.value=notes[Math.floor(Math.random()*notes.length)];
+      gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.035,audioContext.currentTime+.1);
+      gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.65);
+
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.start();
+      osc.stop(audioContext.currentTime+.7);
+    }
+
+    playNote();
+    musicTimer=setInterval(playNote,800);
+  }catch(e){
+    console.log("Audio unavailable");
+  }
+}
+
+/* WHATSAPP SHARE */
+function shareWhatsApp(){
+  const message=
+    "🎉 Happy New Year 2027! 🎉\n\n"+
+    "नया साल आपके जीवन में नई खुशियाँ और सफलता लेकर आए।\n"+
+    "May 2027 bring happiness, peace and success!\n\n"+
+    "❤️ Special Wishes by Ujjwal Kant";
+
+  const url="https://wa.me/?text="+encodeURIComponent(message);
+  window.open(url,"_blank");
+}
+
+/* RESTART */
+function restart(){
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+
+  clearInterval(window.fireworkTimer);
+  if(musicTimer)clearInterval(musicTimer);
+
+  document.getElementById("celebration").classList.add("hidden");
+  document.getElementById("welcome").classList.remove("hidden");
+
+  document.getElementById("six").classList.remove("remove");
+  document.getElementById("seven").classList.remove("show");
+  document.getElementById("balloon").classList.remove("go");
+
+  ["word1","word2","word3"].forEach(id=>{
+    document.getElementById(id).classList.remove("show");
+  });
+
+  document.getElementById("progress").textContent="";
+  document.getElementById("confetti").innerHTML="";
+  document.getElementById("speech").textContent=
+    "नमस्कार! आप सभी को नववर्ष की हार्दिक शुभकामनाएँ।";
+}
+</script>
+
+</body>
+</html>
